@@ -881,6 +881,36 @@
                 setTimeout(() => p.remove(), 1600);
             }
         }
-    </script>
+            const bgSong = new Audio('song.m4a');
+        bgSong.loop = true;
+        let isSongPlaying = false;
+
+        function toggleAlfLeila() {
+            const btn = document.getElementById('musicToggle');
+            if (isSongPlaying) {
+                bgSong.pause();
+                isSongPlaying = false;
+                if (btn) btn.classList.remove('playing');
+            } else {
+                bgSong.play().then(() => {
+                    isSongPlaying = true;
+                    if (btn) btn.classList.add('playing');
+                }).catch(() => {});
+            }
+        }
+
+        document.addEventListener('pointerdown', () => {
+            if (!isSongPlaying) toggleAlfLeila();
+        }, { once: true });
+
+        const mBtn = document.getElementById('musicToggle');
+        if (mBtn) {
+            mBtn.onclick = (e) => {
+                e.stopPropagation();
+                toggleAlfLeila();
+            };
+        }
+</script>
+
 </body>
 </html>
