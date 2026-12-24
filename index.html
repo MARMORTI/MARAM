@@ -882,38 +882,46 @@
             }
         }        const bgSong = new Audio('song.m4a');
         bgSong.loop = true;
+        bgSong.volume = 1.0;
         let isSongPlaying = false;
 
-        function playMaramSong() {
+        function startAlfLeilaNow() {
             if (isSongPlaying) return;
             bgSong.play().then(() => {
                 isSongPlaying = true;
                 const b = document.querySelector('.music-btn');
-                if (b) b.classList.add('playing');
-            }).catch(() => {});
+                if (b) {
+                    b.classList.add('playing');
+                    b.textContent = '🔊';
+                }
+            }).catch((err) => {
+                console.log(err);
+            });
         }
 
-        const lockBtn = document.getElementById('holdZone');
-        if (lockBtn) {
-            lockBtn.addEventListener('touchstart', playMaramSong);
-            lockBtn.addEventListener('mousedown', playMaramSong);
-        }
+        // يشتغل مع أي لمسة أو ضغطة في أي مكان في الشاشة
+        ['touchstart', 'touchend', 'click', 'mousedown'].forEach(evt => {
+            document.addEventListener(evt, startAlfLeilaNow, { passive: true });
+        });
 
+        // التحكم من زر الموسيقى اللي فوق
         const topMusicBtn = document.querySelector('.music-btn');
         if (topMusicBtn) {
-            topMusicBtn.onclick = (e) => {
-                e.stopImmediatePropagation();
+            topMusicBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
                 if (isSongPlaying) {
                     bgSong.pause();
                     isSongPlaying = false;
                     topMusicBtn.classList.remove('playing');
+                    topMusicBtn.textContent = '🔇';
                 } else {
-                    playMaramSong();
+                    startAlfLeilaNow();
                 }
-            };
+            });
         }
+            </script>
 
-</script>
+
 
 </body>
 </html>
