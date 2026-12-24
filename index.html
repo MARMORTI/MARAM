@@ -880,36 +880,39 @@
                 document.body.appendChild(p);
                 setTimeout(() => p.remove(), 1600);
             }
-        }
-            const bgSong = new Audio('song.m4a');
+        }        const bgSong = new Audio('song.m4a');
         bgSong.loop = true;
         let isSongPlaying = false;
 
-        function toggleAlfLeila() {
-            const btn = document.getElementById('musicToggle');
-            if (isSongPlaying) {
-                bgSong.pause();
-                isSongPlaying = false;
-                if (btn) btn.classList.remove('playing');
-            } else {
-                bgSong.play().then(() => {
-                    isSongPlaying = true;
-                    if (btn) btn.classList.add('playing');
-                }).catch(() => {});
-            }
+        function playMaramSong() {
+            if (isSongPlaying) return;
+            bgSong.play().then(() => {
+                isSongPlaying = true;
+                const b = document.querySelector('.music-btn');
+                if (b) b.classList.add('playing');
+            }).catch(() => {});
         }
 
-        document.addEventListener('pointerdown', () => {
-            if (!isSongPlaying) toggleAlfLeila();
-        }, { once: true });
+        const lockBtn = document.getElementById('holdZone');
+        if (lockBtn) {
+            lockBtn.addEventListener('touchstart', playMaramSong);
+            lockBtn.addEventListener('mousedown', playMaramSong);
+        }
 
-        const mBtn = document.getElementById('musicToggle');
-        if (mBtn) {
-            mBtn.onclick = (e) => {
-                e.stopPropagation();
-                toggleAlfLeila();
+        const topMusicBtn = document.querySelector('.music-btn');
+        if (topMusicBtn) {
+            topMusicBtn.onclick = (e) => {
+                e.stopImmediatePropagation();
+                if (isSongPlaying) {
+                    bgSong.pause();
+                    isSongPlaying = false;
+                    topMusicBtn.classList.remove('playing');
+                } else {
+                    playMaramSong();
+                }
             };
         }
+
 </script>
 
 </body>
